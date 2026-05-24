@@ -1,0 +1,288 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 50%, #001040 100%);
+  color: #ffffff;
+  padding: 32px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary-light), var(--color-accent));
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.logoIcon {
+  font-size: 2.25rem;
+}
+
+.logoText {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.main {
+  flex: 1;
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.backLink:hover {
+  color: var(--color-primary-light);
+  transform: translateX(-4px);
+}
+
+.backArrow {
+  margin-right: 6px;
+  font-size: 1.1rem;
+}
+
+.trainSummaryCard {
+  background: var(--color-card);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 24px;
+  border-left: 6px solid var(--color-primary);
+}
+
+.trainNumberSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 10px 16px;
+  border-radius: var(--border-radius);
+  min-width: 90px;
+}
+
+.trainIcon {
+  font-size: 1.5rem;
+}
+
+.trainNum {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-top: 4px;
+}
+
+.routeSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 20px;
+}
+
+.routePoint {
+  display: flex;
+  flex-direction: column;
+  max-width: 150px;
+  flex-shrink: 0;
+}
+
+.departure {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.arrival {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.time {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.city {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-primary);
+  margin-top: 4px;
+  word-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-top: 2px;
+}
+
+.durationLine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 250px;
+}
+
+.duration {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.arrowLine {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  position: relative;
+}
+
+.arrowLine::after {
+  content: '→';
+  position: absolute;
+  right: -2px;
+  top: -9px;
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.bookingGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rightColumn {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+.footer {
+  background: var(--color-primary-dark);
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 992px) {
+  .bookingGrid {
+    grid-template-columns: 1fr;
+  }
+  .rightColumn {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 24px 16px 32px;
+  }
+  .logoIcon {
+    font-size: 1.8rem;
+  }
+  .logoText {
+    font-size: 1.6rem;
+  }
+  .container {
+    padding: 0 16px 30px;
+  }
+  .trainSummaryCard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+  .trainNumberSection {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px;
+  }
+  .trainNum {
+    margin-top: 0;
+  }
+  .routeSection {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .durationLine {
+    max-width: 100%;
+    width: 80%;
+  }
+}
